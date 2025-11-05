@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Семантичні теги HTML5</title>
+    <style>
+      /* 🔹 Основні стилі сторінки */
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(120deg, #f0f4ff, #e6f7ff);
+        color: #333;
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background: #0077ff;
+        color: white;
+        text-align: center;
+        padding: 2rem 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        background: #005fcc;
+        padding: 0.8rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        background: white;
+        bottom: -4px;
+        left: 0;
+        transition: 0.3s;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 1rem 2rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      section {
+        margin-bottom: 2rem;
+        padding: 1rem;
+        border-left: 4px solid #0077ff;
+        background: #f9fbff;
+        border-radius: 6px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      section:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      section h2 {
+        color: #0077ff;
+        margin-top: 0;
+      }
+
+      footer {
+        text-align: center;
+        background: #0077ff;
+        color: white;
+        padding: 1rem;
+        font-size: 0.9rem;
+        margin-top: 2rem;
+      }
+
+      .tag {
+        background: #e7f0ff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: monospace;
+        color: #0044aa;
+      }
+
+      /* 🔹 Кнопка прокрутки вгору */
+      #scrollTop {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #0077ff;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+        cursor: pointer;
+        display: none;
+        transition: background 0.3s;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      #scrollTop:hover {
+        background: #005fcc;
+      }
+
+      /* 🔹 Адаптивність */
+      @media (max-width: 768px) {
+        nav {
+          flex-wrap: wrap;
+          gap: 0.8rem;
+        }
+        main {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Семантичні теги HTML5</h1>
+      <p>Структура сучасної вебсторінки</p>
+    </header>
+
+    <nav>
+      <a href="#header">header</a>
+      <a href="#nav">nav</a>
+      <a href="#main">main</a>
+      <a href="#section">section</a>
+      <a href="#article">article</a>
+      <a href="#aside">aside</a>
+      <a href="#footer">footer</a>
+    </nav>
+
+    <main>
+      <section id="header">
+        <h2>&lt;header&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> верхня частина сторінки або секції.
+          Містить логотип, заголовки, меню.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> логотип, назва сайту, меню навігації.
+        </p>
+      </section>
+
+      <section id="nav">
+        <h2>&lt;nav&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> створення меню навігації між сторінками
+          або розділами.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> посилання: “Головна”, “Про нас”,
+          “Контакти”.
+        </p>
+      </section>
+
+      <section id="main">
+        <h2>&lt;main&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> основна унікальна частина сторінки, де
+          розміщено головний контент.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> стаття, блог, інформаційний текст.
+        </p>
+      </section>
+
+      <section id="section">
+        <h2>&lt;section&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> розділ сторінки, який об’єднує схожий за
+          змістом контент.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> “Наші послуги”, “Новини”, “Галерея”.
+        </p>
+      </section>
+
+      <section id="article">
+        <h2>&lt;article&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> самостійна публікація або матеріал
+          (новина, пост, стаття).
+        </p>
+        <p><strong>Приклад вмісту:</strong> стаття “Подорож до Карпат”.</p>
+      </section>
+
+      <section id="aside">
+        <h2>&lt;aside&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> додаткова інформація, не головна частина
+          контенту.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> “Читайте також”, “Реклама”, “Корисні
+          посилання”.
+        </p>
+      </section>
+
+      <section id="footer">
+        <h2>&lt;footer&gt;</h2>
+        <p>
+          <strong>Призначення:</strong> нижня частина сторінки. Містить
+          копірайт, контакти, соціальні мережі.
+        </p>
+        <p>
+          <strong>Приклад вмісту:</strong> “© 2025 Мій сайт. Усі права
+          захищено.”
+        </p>
+      </section>
+    </main>
+
+    <footer>© 2025 Семантичні теги HTML5 — створено для навчання.</footer>
+
+    <button id="scrollTop" title="Повернутися нагору">↑</button>
+
+    <script>
+      // 🔹 Кнопка прокрутки вгору
+      const btn = document.getElementById("scrollTop");
+      window.onscroll = function () {
+        if (
+          document.body.scrollTop > 300 ||
+          document.documentElement.scrollTop > 300
+        ) {
+          btn.style.display = "block";
+        } else {
+          btn.style.display = "none";
+        }
+      };
+      btn.onclick = function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    </script>
+  </body>
+</html>
